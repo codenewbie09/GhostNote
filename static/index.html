@@ -5,23 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GhostNote | Secure Self-Destructing Messages</title>
 
-    <!-- Google Fonts: 'Outfit' for a modern, tech look -->
+    <!-- Google Fonts: 'Inter' for clean sans-serif -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
     <style>
       :root {
-        --bg-dark: #0f172a;
-        --bg-card: rgba(30, 41, 59, 0.7);
-        --accent: #38bdf8;
-        --accent-glow: rgba(56, 189, 248, 0.3);
-        --danger: #f43f5e;
-        --text-main: #f8fafc;
-        --text-muted: #94a3b8;
+        --canvas: #010102;
+        --surface-1: #0f1011;
+        --surface-2: #141516;
+        --surface-3: #18191a;
+        --surface-4: #191a1b;
+        --hairline: #23252a;
+        --hairline-strong: #34343a;
+        --primary: #5e6ad2;
+        --primary-hover: #828fff;
+        --primary-focus: #5e69d1;
+        --ink: #f7f8f8;
+        --ink-muted: #d0d6e0;
+        --ink-subtle: #8a8f98;
+        --ink-tertiary: #62666d;
+        --success: #27a644;
+        --rounded-sm: 6px;
+        --rounded-md: 8px;
+        --rounded-lg: 12px;
+        --font-sans: 'Inter', -apple-system, system-ui, sans-serif;
+        --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+        --space-xs: 8px;
+        --space-sm: 12px;
+        --space-md: 16px;
+        --space-lg: 24px;
+        --space-xl: 32px;
       }
 
       * {
@@ -34,59 +52,20 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        background-color: var(--bg-dark);
-        background-image:
-          radial-gradient(
-            circle at 15% 50%,
-            rgba(56, 189, 248, 0.08),
-            transparent 25%
-          ),
-          radial-gradient(
-            circle at 85% 30%,
-            rgba(244, 63, 94, 0.05),
-            transparent 25%
-          );
-        color: var(--text-main);
-        font-family: "Outfit", sans-serif;
+        background-color: var(--canvas);
+        color: var(--ink);
+        font-family: var(--font-sans);
         overflow: hidden;
-      }
-
-      /* Subtle Background Animation */
-      body::before {
-        content: "";
-        position: absolute;
-        width: 200%;
-        height: 200%;
-        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        animation: drift 60s linear infinite;
-        z-index: -1;
-        opacity: 0.5;
-      }
-
-      @keyframes drift {
-        from {
-          transform: translateY(0);
-        }
-
-        to {
-          transform: translateY(-50px);
-        }
       }
 
       .card {
         width: 100%;
         max-width: 450px;
-        padding: 40px;
-        border-radius: 24px;
-        background: var(--bg-card);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        padding: var(--space-xl);
+        border-radius: var(--rounded-lg);
+        background: var(--surface-1);
+        border: 1px solid var(--hairline);
         text-align: center;
-        position: relative;
-        z-index: 10;
-        animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       @keyframes slideUp {
@@ -102,67 +81,61 @@
       }
 
       h1 {
-        font-size: 2.2rem;
-        margin: 0 0 10px 0;
-        background: linear-gradient(135deg, #fff 30%, var(--accent));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        letter-spacing: -0.5px;
+        font-size: 1.5rem;
+        margin: 0 0 8px 0;
+        color: var(--ink);
+        font-weight: 600;
+        letter-spacing: -0.02em;
       }
 
       p {
-        color: var(--text-muted);
+        color: var(--ink-muted);
         margin-bottom: 25px;
-        font-size: 0.95rem;
+        font-size: 0.875rem;
         line-height: 1.5;
       }
 
       textarea {
         width: 100%;
         height: 120px;
-        background: rgba(15, 23, 42, 0.6);
-        color: white;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 12px;
-        padding: 16px;
+        background: var(--canvas);
+        color: var(--ink);
+        border: 1px solid var(--hairline);
+        border-radius: var(--rounded-md);
+        padding: var(--space-md);
         resize: none;
-        font-family: "Outfit", sans-serif;
-        font-size: 1rem;
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
         transition: all 0.3s ease;
       }
 
       textarea:focus {
         outline: none;
-        border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
-        background: rgba(15, 23, 42, 0.9);
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(94, 106, 210, 0.15);
+        background: var(--canvas);
       }
 
       button {
         margin-top: 20px;
         width: 100%;
-        padding: 14px;
+        padding: var(--space-sm) var(--space-md);
         border: none;
-        border-radius: 12px;
-        background: linear-gradient(135deg, var(--accent), #3b82f6);
-        color: #0f172a;
-        font-weight: 700;
-        font-size: 1rem;
+        border-radius: var(--rounded-md);
+        background: var(--primary);
+        color: white;
+        font-weight: 500;
+        font-size: 0.875rem;
         cursor: pointer;
-        transition:
-          transform 0.2s,
-          box-shadow 0.2s;
-        position: relative;
-        overflow: hidden;
+        transition: background 0.2s;
       }
 
       button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 20px -10px var(--accent-glow);
+        background: var(--primary-hover);
       }
 
       button:active {
-        transform: translateY(0);
+        background: var(--primary-focus);
       }
 
       button:disabled {
@@ -171,18 +144,18 @@
       }
 
       .link-box {
-        margin-top: 24px;
-        background: rgba(15, 23, 42, 0.8);
-        padding: 16px;
-        border-radius: 12px;
-        border: 1px dashed rgba(255, 255, 255, 0.2);
-        font-size: 0.85rem;
-        color: var(--text-muted);
+        margin-top: var(--space-lg);
+        background: var(--canvas);
+        padding: var(--space-md);
+        border-radius: var(--rounded-md);
+        border: 1px dashed var(--primary);
+        font-size: 0.8125rem;
+        color: var(--ink-muted);
         display: flex;
         align-items: center;
         justify-content: space-between;
         flex-wrap: nowrap;
-        gap: 12px;
+        gap: var(--space-sm);
       }
 
       .link-text {
@@ -195,11 +168,11 @@
 
       .copy-btn {
         flex-shrink: 0;
-        background: rgba(255, 255, 255, 0.1);
-        border: none;
-        color: white;
-        padding: 6px 12px;
-        border-radius: 6px;
+        background: var(--surface-2);
+        border: 1px solid var(--hairline);
+        color: var(--ink-muted);
+        padding: 4px 10px;
+        border-radius: var(--rounded-sm);
         cursor: pointer;
         font-size: 0.75rem;
         transition: background 0.2s;
@@ -209,25 +182,25 @@
       }
 
       .copy-btn:hover {
-        background: var(--accent);
-        color: #0f172a;
+        background: var(--primary);
+        color: white;
       }
 
       .secret {
-        font-size: 1.5rem;
-        margin: 30px 0;
+        font-size: 1.25rem;
+        margin: var(--space-lg) 0;
         white-space: pre-wrap;
         font-weight: 300;
         line-height: 1.4;
-        color: white;
-        text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        color: var(--ink);
       }
 
       .status-text {
-        color: var(--danger);
-        font-weight: 500;
+        color: var(--ink-subtle);
+        font-weight: 400;
         margin-bottom: 10px;
         min-height: 24px;
+        font-size: 0.8125rem;
       }
 
       .fade-out {
@@ -257,13 +230,13 @@
       /* Loading Spinner */
       .spinner {
         display: inline-block;
-        width: 16px;
-        height: 16px;
-        border: 2px solid rgba(0, 0, 0, 0.3);
+        width: 14px;
+        height: 14px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
         border-radius: 50%;
-        border-top-color: #000;
+        border-top-color: white;
         animation: spin 1s ease-in-out infinite;
-        margin-right: 8px;
+        margin-right: 6px;
       }
 
       @keyframes spin {

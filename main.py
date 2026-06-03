@@ -1,3 +1,4 @@
+import asyncio
 import json
 import os
 import secrets
@@ -8,7 +9,7 @@ from contextlib import asynccontextmanager
 import redis.asyncio as redis
 from cryptography.fernet import Fernet
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request, WebSocket
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -39,6 +40,42 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="GhostNote API", lifespan=lifespan)
+
+
+# ---------------- WEBSOCKET MANAGER ----------------
+class ConnectionManager:
+    """Manages WebSocket connections per room. Single-process in-memory broadcast."""
+
+    def __init__(self):
+        self.rooms: dict[str, set[WebSocket]] = {}
+        self.expiry_tasks: dict[str, asyncio.Task] = {}
+        self.message_tasks: dict[str, set[asyncio.Task]] = {}
+
+    async def connect(self, room_id: str, websocket: WebSocket):
+        await websocket.accept()
+        if room_id not in self.rooms:
+            self.rooms[room_id] = set()
+        self.rooms[room_id].add(websocket)
+
+    def disconnect(self, room_id: str, websocket: WebSocket):
+        self.rooms[room_id].discard(websocket)
+        if not self.rooms[room_id]:
+            del self.rooms[room_id]
+
+    async def broadcast(self, room_id: str, message: dict):
+        if room_id not in self.rooms:
+            return
+        dead = set()
+        for ws in self.rooms[room_id]:
+            try:
+                await ws.send_json(message)
+            except Exception:
+                dead.add(ws)
+        for ws in dead:
+            self.rooms[room_id].discard(ws)
+
+
+manager = ConnectionManager()
 
 
 # ---------------- MODELS ----------------

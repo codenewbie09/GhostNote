@@ -1,6 +1,7 @@
 import json
 import os
 import secrets
+import time
 import uuid
 from contextlib import asynccontextmanager
 
@@ -44,6 +45,18 @@ app = FastAPI(title="GhostNote API", lifespan=lifespan)
 class NoteRequest(BaseModel):
     content: str
     ttl: int = 360
+
+
+class RoomCreate(BaseModel):
+    nickname: str
+    ttl: int = 30
+
+
+class RoomInfo(BaseModel):
+    room_id: str
+    room_token: str
+    message_ttl: int
+    link: str
 
 
 # ---------------- RATE LIMIT ----------------
@@ -109,6 +122,39 @@ async def read_note(note_id: str, token: str = Query(...)):
 @app.get("/notes/{note_id}")
 async def serve_note_page(note_id: str):
     return FileResponse("static/index.html")
+
+
+# ---------------- ROOMS ----------------
+@app.post("/api/rooms")
+async def create_room(request: RoomCreate, http_request: Request):
+    client = http_request.client
+    ip = client.host if client else "unknown"
+    await check_rate_limit(ip)
+
+    room_id = str(uuid.uuid4())
+    room_token = secrets.token_urlsafe(16)
+    now = int(time.time())
+
+    message_ttl = max(10, min(request.ttl, 60))
+
+    await r.hset(
+        f"room:{room_id}",
+        mapping={
+            "created_at": str(now),
+            "message_ttl": str(message_ttl),
+            "last_active": str(now),
+            "destroyed": "0",
+        },
+    )
+    await r.expire(f"room:{room_id}", 3600)
+    await r.set(f"room_token:{room_id}", room_token, ex=3600)
+
+    return RoomInfo(
+        room_id=room_id,
+        room_token=room_token,
+        message_ttl=message_ttl,
+        link=f"{BASE_URL}/rooms/{room_id}?token={room_token}",
+    )
 
 
 app.mount("/", StaticFiles(directory="static", html=True), name="static")

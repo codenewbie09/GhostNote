@@ -524,11 +524,12 @@
           });
 
           const data = await res.json();
+          const link = window.location.origin + "/notes/" + data.note_id + "?token=" + data.access_token;
 
           document.getElementById("result").innerHTML = `
             <div class="link-box">
-              <span class="link-text">${data.link}</span>
-              <button class="copy-btn" onclick="copyToClipboard('${data.link}')">Copy</button>
+              <span class="link-text">${link}</span>
+              <button class="copy-btn" onclick="copyToClipboard('${link}')">Copy</button>
             </div>
           `;
 
@@ -672,11 +673,12 @@
           if (!res.ok) throw new Error("create failed");
 
           const data = await res.json();
+          const link = window.location.origin + "/rooms/" + data.room_id + "?token=" + data.room_token;
 
           document.getElementById("roomResult").innerHTML = `
             <div class="link-box">
-              <span class="link-text">${data.link}</span>
-              <button class="copy-btn" onclick="copyToClipboard('${data.link}'); return false;">Copy</button>
+              <span class="link-text">${link}</span>
+              <button class="copy-btn" onclick="copyToClipboard('${link}'); return false;">Copy</button>
             </div>
             <p style="margin-top: 12px; font-size: 0.75rem; color: var(--ink-tertiary);">
               Share this link with anyone to join the room.
@@ -685,7 +687,7 @@
               style="margin-top: 12px; background: var(--surface-2); border: 1px solid var(--hairline);"
               onmouseover="this.style.background='var(--primary)'; this.style.border='none'"
               onmouseout="this.style.background='var(--surface-2)'; this.style.border='1px solid var(--hairline)'"
-              onclick="window.location.href='${data.link}'"
+              onclick="window.location.href='${link}'"
             >
               Join Room
             </button>

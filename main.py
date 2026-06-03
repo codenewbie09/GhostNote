@@ -222,7 +222,7 @@ async def get_room(room_id: str):
         message_ttl=int(room.get(b"message_ttl", 30)),
         last_active=int(room.get(b"last_active", 0)),
         member_count=members or 0,
-        active=room.get(b"destroyed", b"0") == b"1",
+        active=room.get(b"destroyed", b"0") != b"1",
     )
 
 

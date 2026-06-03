@@ -170,6 +170,11 @@ async def serve_note_page(note_id: str):
     return FileResponse("static/index.html")
 
 
+@app.get("/rooms/{room_id}")
+async def serve_room_page(room_id: str):
+    return FileResponse("static/index.html")
+
+
 # ---------------- ROOMS ----------------
 @app.post("/api/rooms")
 async def create_room(request: RoomCreate, http_request: Request):

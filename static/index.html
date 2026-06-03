@@ -43,15 +43,16 @@
       }
 
       * {
+        margin: 0;
+        padding: 0;
         box-sizing: border-box;
       }
 
       body {
-        margin: 0;
-        height: 100vh;
         display: flex;
         justify-content: center;
         align-items: center;
+        min-height: 100vh;
         background-color: var(--canvas);
         color: var(--ink);
         font-family: var(--font-sans);
@@ -68,16 +69,234 @@
         text-align: center;
       }
 
+      .card-wide {
+        max-width: 640px;
+        padding: var(--space-xl);
+        border-radius: var(--rounded-lg);
+        background: var(--surface-1);
+        border: 1px solid var(--hairline);
+        display: flex;
+        flex-direction: column;
+        height: 90vh;
+        max-height: 700px;
+      }
+
+      .card-wide .header {
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-md);
+        padding-bottom: var(--space-md);
+        border-bottom: 1px solid var(--hairline);
+        flex-shrink: 0;
+      }
+
+      .card-wide .header-left {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        min-width: 0;
+      }
+
+      .card-wide .header-left h1 {
+        font-size: 0.9375rem;
+        margin: 0;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .card-wide .header-left .room-status {
+        font-size: 0.75rem;
+        color: var(--success);
+        font-weight: 400;
+      }
+
+      .card-wide .header .member-count {
+        font-size: 0.75rem;
+        color: var(--ink-subtle);
+        font-family: var(--font-mono);
+        flex-shrink: 0;
+      }
+
+      .card-wide .messages {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding-right: var(--space-xs);
+        margin-bottom: var(--space-sm);
+        min-height: 0;
+      }
+
+      .card-wide .messages::-webkit-scrollbar {
+        width: 4px;
+      }
+      .card-wide .messages::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .card-wide .messages::-webkit-scrollbar-thumb {
+        background: var(--hairline-strong);
+        border-radius: 4px;
+      }
+
+      .msg {
+        font-size: 0.875rem;
+        line-height: 1.5;
+        padding: 1px 0;
+        text-align: left;
+        transition: opacity 1.5s ease;
+      }
+
+      .msg .name {
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .msg .name-self {
+        color: var(--primary);
+      }
+
+      .msg .ts {
+        font-size: 0.6875rem;
+        color: var(--ink-tertiary);
+        font-family: var(--font-mono);
+        margin-left: var(--space-xs);
+      }
+
+      .msg .content {
+        color: var(--ink-muted);
+        margin-left: var(--space-xs);
+      }
+
+      .msg.system {
+        font-size: 0.75rem;
+        color: var(--ink-subtle);
+        text-align: center;
+        padding: 4px 0;
+        font-style: italic;
+      }
+
+      .msg.fade-out {
+        opacity: 0;
+        transition: opacity 2s ease;
+      }
+
+      .msg.expired {
+        display: none;
+      }
+
+      .input-area {
+        display: flex;
+        gap: var(--space-xs);
+        flex-shrink: 0;
+        padding-top: var(--space-sm);
+        border-top: 1px solid var(--hairline);
+      }
+
+      .input-area input {
+        flex: 1;
+        background: var(--canvas);
+        border: 1px solid var(--hairline);
+        border-radius: var(--rounded-md);
+        padding: var(--space-sm) var(--space-md);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .input-area input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(94, 106, 210, 0.15);
+      }
+
+      .input-area input::placeholder {
+        color: var(--ink-tertiary);
+      }
+
+      .input-area button {
+        margin: 0;
+        width: auto;
+        padding: var(--space-sm) var(--space-md);
+        border: none;
+        border-radius: var(--rounded-md);
+        background: var(--primary);
+        color: white;
+        font-weight: 500;
+        font-size: 0.8125rem;
+        cursor: pointer;
+        transition: background 0.2s;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .input-area button:hover {
+        background: var(--primary-hover);
+      }
+
+      .input-area button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .ttl-selector {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        margin: var(--space-md) 0;
+        justify-content: center;
+      }
+
+      .ttl-selector label {
+        font-size: 0.8125rem;
+        color: var(--ink-subtle);
+      }
+
+      .ttl-selector select {
+        background: var(--canvas);
+        border: 1px solid var(--hairline);
+        border-radius: var(--rounded-sm);
+        padding: 6px 10px;
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 0.8125rem;
+        outline: none;
+        cursor: pointer;
+      }
+
+      .ttl-selector select:focus {
+        border-color: var(--primary);
+      }
+
+      .destroyed-card {
+        max-width: 400px;
+      }
+
+      .destroyed-card h2 {
+        font-size: 1rem;
+        font-weight: 400;
+        color: var(--ink-subtle);
+        margin-bottom: var(--space-md);
+      }
+
       @keyframes slideUp {
         from {
           opacity: 0;
-          transform: translateY(20px);
+          transform: translateY(25px);
         }
-
         to {
           opacity: 1;
           transform: translateY(0);
         }
+      }
+
+      .card,
+      .card-wide {
+        animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       h1 {
@@ -252,16 +471,34 @@
 
     <script>
       const app = document.getElementById("app");
+      const path = window.location.pathname;
 
-      // Detect mode
-      if (window.location.pathname.startsWith("/notes/")) {
+      // Route
+      if (path.startsWith("/rooms/")) {
+        showChatRoom();
+      } else if (path.startsWith("/notes/")) {
         showSecret();
       } else {
         showCreate();
       }
 
+      // ---- NOTE VIEWS (existing) ----
+
       function showCreate() {
+        app.className = "card";
         app.innerHTML = `
+          <div style="display: flex; gap: var(--space-xs); margin-bottom: var(--space-lg); justify-content: center;">
+            <button
+              id="tabNotes"
+              style="margin:0; width:auto; padding: 6px 14px; background: var(--primary); border: none; border-radius: var(--rounded-sm); color: white; font-size: 0.8125rem; font-weight: 500; cursor: pointer;"
+              onclick="showCreate()"
+            >Secret Notes</button>
+            <button
+              id="tabRooms"
+              style="margin:0; width:auto; padding: 6px 14px; background: var(--surface-2); border: 1px solid var(--hairline); border-radius: var(--rounded-sm); color: var(--ink-muted); font-size: 0.8125rem; font-weight: 400; cursor: pointer;"
+              onclick="showCreateRoom()"
+            >Chat Rooms</button>
+          </div>
           <h1>GhostNote</h1>
           <p>Secure self-destructing messages. <br>Read once, then gone forever.</p>
           <textarea id="note" placeholder="Type your secret here..."></textarea>
@@ -276,7 +513,6 @@
 
         if (!content.trim()) return;
 
-        // Loading State
         btn.disabled = true;
         btn.innerHTML = `<span class="spinner"></span> Encrypting...`;
 
@@ -296,7 +532,6 @@
             </div>
           `;
 
-          // Reset Button
           btn.disabled = false;
           btn.innerHTML = "Create Another Link";
         } catch (err) {
@@ -325,8 +560,8 @@
           startCountdown();
         } catch {
           app.innerHTML = `
-            <h1>💨</h1>
-            <h2 style="color: var(--text-muted)">Message Destroyed</h2>
+            <h1>Secure Message</h1>
+            <h2 style="color: var(--ink-subtle); font-weight: 400; font-size: 1rem;">Message Destroyed</h2>
             <p>This note has already been read or has expired.</p>
           `;
         }
@@ -346,7 +581,7 @@
           } else {
             clearInterval(interval);
             status.innerText = "Message Destroyed";
-            status.style.color = "var(--text-muted)";
+            status.style.color = "var(--ink-subtle)";
             secret.classList.add("fade-out");
           }
         }, 1000);
@@ -354,13 +589,401 @@
 
       function copyToClipboard(text) {
         navigator.clipboard.writeText(text).then(() => {
-          // Find the button that was clicked and temporarily change text
           const btns = document.getElementsByClassName("copy-btn");
           if (btns.length > 0) {
             btns[0].innerText = "Copied!";
             setTimeout(() => (btns[0].innerText = "Copy"), 2000);
           }
         });
+      }
+
+      // ---- ROOM VIEWS ----
+
+      function showCreateRoom() {
+        app.className = "card";
+        app.innerHTML = `
+          <div style="display: flex; gap: var(--space-xs); margin-bottom: var(--space-lg); justify-content: center;">
+            <button
+              style="margin:0; width:auto; padding: 6px 14px; background: var(--surface-2); border: 1px solid var(--hairline); border-radius: var(--rounded-sm); color: var(--ink-muted); font-size: 0.8125rem; font-weight: 400; cursor: pointer;"
+              onclick="showCreate()"
+            >Secret Notes</button>
+            <button
+              style="margin:0; width:auto; padding: 6px 14px; background: var(--primary); border: none; border-radius: var(--rounded-sm); color: white; font-size: 0.8125rem; font-weight: 500; cursor: pointer;"
+              onclick="showCreateRoom()"
+            >Chat Rooms</button>
+          </div>
+          <h1>GhostNote &mdash; Rooms</h1>
+          <p>
+            Create an ephemeral chat room. Messages auto-destruct after
+            their TTL expires. Rooms are destroyed after 5 minutes of inactivity.
+          </p>
+          <input
+            type="text"
+            id="nickname"
+            placeholder="Your nickname"
+            maxlength="20"
+            autocomplete="off"
+            style="
+              width: 100%;
+              padding: var(--space-sm) var(--space-md);
+              background: var(--canvas);
+              border: 1px solid var(--hairline);
+              border-radius: var(--rounded-md);
+              color: var(--ink);
+              font-family: var(--font-sans);
+              font-size: 0.875rem;
+              outline: none;
+            "
+          />
+          <div class="ttl-selector">
+            <label for="ttl">Message lifetime</label>
+            <select id="ttl">
+              <option value="10">10s</option>
+              <option value="30" selected>30s</option>
+              <option value="60">60s</option>
+            </select>
+          </div>
+          <button id="createRoomBtn" onclick="createRoom()">Create Room</button>
+          <div id="roomResult"></div>
+        `;
+
+        document.getElementById("nickname").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") createRoom();
+        });
+      }
+
+      async function createRoom() {
+        const nickname = document.getElementById("nickname").value.trim();
+        const ttl = parseInt(document.getElementById("ttl").value);
+        const btn = document.getElementById("createRoomBtn");
+
+        if (!nickname) return;
+
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner"></span> Creating...`;
+
+        try {
+          const res = await fetch("/api/rooms", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nickname, ttl }),
+          });
+
+          if (!res.ok) throw new Error("create failed");
+
+          const data = await res.json();
+
+          document.getElementById("roomResult").innerHTML = `
+            <div class="link-box">
+              <span class="link-text">${data.link}</span>
+              <button class="copy-btn" onclick="copyToClipboard('${data.link}'); return false;">Copy</button>
+            </div>
+            <p style="margin-top: 12px; font-size: 0.75rem; color: var(--ink-tertiary);">
+              Share this link with anyone to join the room.
+            </p>
+            <button
+              style="margin-top: 12px; background: var(--surface-2); border: 1px solid var(--hairline);"
+              onmouseover="this.style.background='var(--primary)'; this.style.border='none'"
+              onmouseout="this.style.background='var(--surface-2)'; this.style.border='1px solid var(--hairline)'"
+              onclick="window.location.href='${data.link}'"
+            >
+              Join Room
+            </button>
+          `;
+
+          btn.disabled = false;
+          btn.innerHTML = "Create Another Room";
+        } catch (err) {
+          btn.disabled = false;
+          btn.innerText = "Error. Try again.";
+          console.error(err);
+        }
+      }
+
+      // ---- CHAT ROOM ----
+
+      let ws = null;
+      let myNickname = "";
+      let msgTtl = 30;
+      let roomId = "";
+      let roomToken = "";
+
+      function showChatRoom() {
+        roomId = window.location.pathname.split("/").pop();
+        roomToken = new URLSearchParams(window.location.search).get("token");
+
+        if (!roomToken) {
+          app.innerHTML = `
+            <div class="card destroyed-card">
+              <h1>GhostNote</h1>
+              <h2>Missing access token</h2>
+              <p>This room link is invalid. You need a token to join.</p>
+            </div>
+          `;
+          return;
+        }
+
+        // Show join prompt first
+        app.innerHTML = `
+          <div class="card">
+            <h1>GhostNote &mdash; Room</h1>
+            <p>Enter a nickname to join the chat.</p>
+            <input
+              type="text"
+              id="joinNickname"
+              placeholder="Your nickname"
+              maxlength="20"
+              autocomplete="off"
+              style="
+                width: 100%;
+                padding: var(--space-sm) var(--space-md);
+                background: var(--canvas);
+                border: 1px solid var(--hairline);
+                border-radius: var(--rounded-md);
+                color: var(--ink);
+                font-family: var(--font-sans);
+                font-size: 0.875rem;
+                outline: none;
+              "
+            />
+            <button id="joinBtn" onclick="joinRoom()">Join Room</button>
+          </div>
+        `;
+
+        document.getElementById("joinNickname").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") joinRoom();
+        });
+      }
+
+      function joinRoom() {
+        const input = document.getElementById("joinNickname");
+        const btn = document.getElementById("joinBtn");
+        const name = input.value.trim();
+
+        if (!name) return;
+
+        myNickname = name;
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner"></span> Connecting...`;
+
+        // Build the chat UI
+        app.innerHTML = `
+          <div class="card-wide">
+            <div class="header">
+              <div class="header-left">
+                <h1>GhostNote Room</h1>
+                <span class="room-status">&#x25cf; Connected</span>
+              </div>
+              <span class="member-count" id="memberCount">1 member</span>
+            </div>
+            <div class="messages" id="messages"></div>
+            <div class="input-area">
+              <input
+                type="text"
+                id="msgInput"
+                placeholder="Type a message..."
+                maxlength="5000"
+                autocomplete="off"
+              />
+              <button id="sendBtn" onclick="sendMessage()">Send</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("msgInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+          }
+        });
+
+        connectWebSocket();
+      }
+
+      function connectWebSocket() {
+        const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+        const url = `${protocol}//${window.location.host}/ws/rooms/${roomId}?token=${roomToken}`;
+
+        ws = new WebSocket(url);
+
+        ws.onopen = () => {
+          // Send join
+          ws.send(JSON.stringify({ type: "join", nickname: myNickname }));
+        };
+
+        ws.onmessage = (event) => {
+          const data = JSON.parse(event.data);
+
+          switch (data.type) {
+            case "error":
+              app.innerHTML = `
+                <div class="card destroyed-card">
+                  <h1>GhostNote</h1>
+                  <h2>${data.detail}</h2>
+                </div>
+              `;
+              break;
+
+            case "room_state":
+              msgTtl = data.ttl;
+              break;
+
+            case "history":
+              const msgsEl = document.getElementById("messages");
+              if (msgsEl && data.messages) {
+                data.messages.forEach((m) => {
+                  addMessage(m, false);
+                });
+                scrollToBottom();
+              }
+              break;
+
+            case "message":
+              addMessage({ id: data.id, nickname: data.nickname, content: data.content, ts: data.ts }, true);
+              scrollToBottom();
+              // Schedule fade-out
+              if (data.ttl > 0) {
+                setTimeout(() => fadeMessage(data.id), (data.ttl - 2) * 1000);
+              }
+              break;
+
+            case "message_expired":
+              const el = document.getElementById(`msg-${data.id}`);
+              if (el) {
+                el.classList.add("expired");
+              }
+              break;
+
+            case "user_joined":
+              addSystemMessage(`${data.nickname} joined`);
+              updateMemberCount(data.members);
+              break;
+
+            case "user_left":
+              addSystemMessage(`${data.nickname} left`);
+              updateMemberCount(data.members);
+              break;
+
+            case "room_expiring":
+              addSystemMessage(`Room expiring in ${data.seconds_left}s`);
+              break;
+
+            case "room_destroyed":
+              addSystemMessage("Room destroyed by inactivity");
+              const input = document.getElementById("msgInput");
+              const sendBtn = document.getElementById("sendBtn");
+              if (input) input.disabled = true;
+              if (sendBtn) sendBtn.disabled = true;
+              break;
+
+            case "pong":
+              break;
+          }
+        };
+
+        ws.onclose = () => {
+          ws = null;
+          const status = document.querySelector(".room-status");
+          if (status) {
+            status.textContent = "\u25cf Disconnected";
+            status.style.color = "var(--ink-subtle)";
+          }
+        };
+
+        ws.onerror = () => {
+          // Fallback handled by onclose
+        };
+
+        // Ping every 25s to keep alive
+        setInterval(() => {
+          if (ws && ws.readyState === WebSocket.OPEN) {
+            ws.send(JSON.stringify({ type: "ping" }));
+          }
+        }, 25000);
+      }
+
+      function sendMessage() {
+        const input = document.getElementById("msgInput");
+        if (!input || !ws || ws.readyState !== WebSocket.OPEN) return;
+
+        const content = input.value.trim();
+        if (!content) return;
+
+        ws.send(JSON.stringify({ type: "message", content }));
+        input.value = "";
+        input.focus();
+      }
+
+      function addMessage(msg, animate) {
+        const el = document.getElementById("messages");
+        if (!el) return;
+
+        const div = document.createElement("div");
+        div.className = "msg";
+        div.id = `msg-${msg.id}`;
+
+        const isSelf = msg.nickname === myNickname;
+        const nameClass = isSelf ? "name name-self" : "name";
+
+        const ts = msg.ts
+          ? new Date(msg.ts * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+          : "";
+
+        div.innerHTML = `
+          <span class="${nameClass}">${escapeHtml(msg.nickname)}</span>
+          <span class="ts">${ts}</span>
+          <span class="content">${escapeHtml(msg.content)}</span>
+        `;
+
+        if (animate) {
+          div.style.opacity = "0";
+          el.appendChild(div);
+          requestAnimationFrame(() => {
+            div.style.opacity = "1";
+            div.style.transition = "opacity 0.15s ease";
+          });
+        } else {
+          el.appendChild(div);
+        }
+      }
+
+      function addSystemMessage(text) {
+        const el = document.getElementById("messages");
+        if (!el) return;
+
+        const div = document.createElement("div");
+        div.className = "msg system";
+        div.textContent = text;
+        el.appendChild(div);
+        scrollToBottom();
+      }
+
+      function fadeMessage(msgId) {
+        const el = document.getElementById(`msg-${msgId}`);
+        if (el) {
+          el.classList.add("fade-out");
+        }
+      }
+
+      function updateMemberCount(members) {
+        const el = document.getElementById("memberCount");
+        if (el && members) {
+          const count = members.length;
+          el.textContent = count === 1 ? "1 member" : `${count} members`;
+        }
+      }
+
+      function scrollToBottom() {
+        const el = document.getElementById("messages");
+        if (el) {
+          el.scrollTop = el.scrollHeight;
+        }
+      }
+
+      function escapeHtml(text) {
+        const d = document.createElement("div");
+        d.textContent = text;
+        return d.innerHTML;
       }
     </script>
   </body>

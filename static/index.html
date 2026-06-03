@@ -828,6 +828,8 @@
 
             case "room_state":
               msgTtl = data.ttl;
+              addSystemMessage(`You joined as ${data.nickname}`);
+              updateMemberCount(data.members);
               break;
 
             case "history":
@@ -857,7 +859,9 @@
               break;
 
             case "user_joined":
-              addSystemMessage(`${data.nickname} joined`);
+              if (data.nickname !== myNickname) {
+                addSystemMessage(`${data.nickname} joined`);
+              }
               updateMemberCount(data.members);
               break;
 

@@ -59,6 +59,15 @@ class RoomInfo(BaseModel):
     link: str
 
 
+class RoomInfoResponse(BaseModel):
+    room_id: str
+    created_at: int
+    message_ttl: int
+    last_active: int
+    member_count: int
+    active: bool
+
+
 # ---------------- RATE LIMIT ----------------
 async def check_rate_limit(ip: str):
     key = f"rate:{ip}"
@@ -154,6 +163,24 @@ async def create_room(request: RoomCreate, http_request: Request):
         room_token=room_token,
         message_ttl=message_ttl,
         link=f"{BASE_URL}/rooms/{room_id}?token={room_token}",
+    )
+
+
+@app.get("/api/rooms/{room_id}")
+async def get_room(room_id: str):
+    room = await r.hgetall(f"room:{room_id}")
+    if not room:
+        raise HTTPException(status_code=404, detail="Room not found.")
+
+    members = await r.scard(f"room:{room_id}:members")
+
+    return RoomInfoResponse(
+        room_id=room_id,
+        created_at=int(room.get(b"created_at", 0)),
+        message_ttl=int(room.get(b"message_ttl", 30)),
+        last_active=int(room.get(b"last_active", 0)),
+        member_count=members or 0,
+        active=room.get(b"destroyed", b"0") == b"1",
     )
 
 
